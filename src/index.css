@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-white: #ffffff;
+    --color-yellow: #f59e0b;
+    --color-red: #ef4444;
+    --color-orange: #f97316;
+    --color-blue: #3b82f6;
+    --color-green: #22c55e;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:bg-white/8 hover:border-white/20 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-blue-500 hover:bg-blue-400 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 active:scale-95 min-h-[44px] flex items-center justify-center gap-2
+           shadow-lg shadow-blue-500/20;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 hover:bg-white/15 text-white font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-95 min-h-[44px] flex items-center justify-center gap-2
+           border border-white/10 hover:border-white/20;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/20 hover:bg-red-500/30 text-red-400 font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-95 min-h-[44px] flex items-center justify-center gap-2
+           border border-red-500/30;
+  }
+
+  .btn-icon {
+    @apply bg-white/10 hover:bg-white/20 text-white p-2.5 rounded-xl
+           transition-all duration-200 active:scale-95 min-w-[44px] min-h-[44px]
+           flex items-center justify-center border border-white/10;
+  }
+
+  .face-cell {
+    @apply rounded-md cursor-pointer transition-all duration-150 hover:scale-105 active:scale-95
+           border-2 border-black/20;
+    aspect-ratio: 1;
+  }
+
+  .step-indicator {
+    @apply flex items-center gap-1;
+  }
+
+  .step-dot {
+    @apply w-2 h-2 rounded-full bg-white/20 transition-all duration-300;
+  }
+
+  .step-dot.active {
+    @apply bg-blue-400 w-5;
+  }
+
+  .step-dot.done {
+    @apply bg-green-400;
+  }
+
+  .move-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer
+           transition-all duration-150 hover:bg-white/5;
+  }
+
+  .move-item.active {
+    @apply bg-blue-500/20 border border-blue-500/30;
+  }
+
+  .move-item.completed {
+    @apply opacity-50;
+  }
+
+  .loading-skeleton {
+    @apply bg-white/5 rounded-lg animate-pulse;
+  }
+}
+
+/* Three.js canvas */
+canvas {
+  touch-action: none;
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%) scale(0.9);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.3s ease-out forwards;
+}
+
+.toast-exit {
+  animation: toastOut 0.3s ease-in forwards;
+}
+
+/* Grid overlay for camera */
+.grid-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(80vw, 240px);
+  height: min(80vw, 240px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  border: 2px solid rgba(59, 130, 246, 0.8);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.grid-overlay-cell {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Responsive Three.js wrapper */
+.cube-3d-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+@media (min-width: 768px) {
+  .cube-3d-wrapper {
+    min-height: 500px;
+  }
+}
